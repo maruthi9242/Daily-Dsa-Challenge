@@ -18,16 +18,20 @@ public:
         {
             return 0;
         }
+
         int left=dfs(root->left,root->val);
         int right=dfs(root->right,root->val);
         maxi=max(maxi,left+right);
-        if(root->val==par_val) return 1+max(left,right);
-        else{
-            return 0;
+        if(root->val==par_val)
+        {
+            return 1+max(left,right);
         }
+        return 0;
+
     }
     int longestUnivaluePath(TreeNode* root) {
-        dfs(root,0);
+        if(root==nullptr) return 0;
+        dfs(root,root->val);
         return maxi;
     }
 };
